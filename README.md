@@ -72,6 +72,8 @@ If the Web UI needs a login, set `QBITTORRENTAPI_USERNAME` and `QBITTORRENTAPI_P
 
 Run the backend on port 8080 with `.venv/bin/python app.py local`, and the UI with hot reload using `npm start`. If qBittorrent runs on the same machine, move its Web UI off port 8080 first.
 
+When changing dependencies, use Node 22 with npm 10, as CI does. npm 11 drops an entry from `package-lock.json` that npm 10 needs, which makes `npm ci` fail.
+
 Run the tests:
 
 ```bash
