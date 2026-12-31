@@ -82,3 +82,7 @@ python3 -m unittest discover -s tests -t .
 ```
 
 GitHub Actions runs both test suites and the production build on every pull request and on pushes to `main`.
+
+## License
+
+[MIT](LICENSE)
