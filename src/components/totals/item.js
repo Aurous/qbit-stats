@@ -4,7 +4,7 @@ import { Grid, Typography } from "@mui/material";
 export default class Totals extends React.Component {
   render() {
     return (
-        <Grid container direction="row" justify="center" alignItems="stretch" >
+        <Grid container direction="row" justifyContent="center" alignItems="stretch" >
           <Grid item xs={6} >
             <Typography variant="h5" >
               {this.props.label}:

@@ -5,23 +5,19 @@
   "dependencies": {
     "@emotion/react": "^11.11.3",
     "@emotion/styled": "^11.11.0",
-    "@fontsource/roboto": "^5.0.8",
-    "@mui/icons-material": "^5.15.7",
     "@mui/material": "^5.15.7",
-    "@mui/styled-engine-sc": "^6.0.0-alpha.14",
     "@mui/x-charts": "^6.19.4",
-    "@mui/x-data-grid": "^6.19.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-scripts": "5.0.1",
-    "socket.io-client": "^4.7.4",
-    "styled-components": "^6.1.8"
+    "socket.io-client": "^4.7.4"
   },
   "scripts": {
-    "start": "IS_OFFLINE=true react-scripts start",
+    "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "start:offline": "REACT_APP_IS_OFFLINE=true react-scripts start"
   },
   "eslintConfig": {
     "extends": [
