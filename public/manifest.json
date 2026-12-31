@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "qbit-stats",
+  "name": "qBittorrent statistics dashboard",
   "icons": [
     {
       "src": "favicon.ico",
