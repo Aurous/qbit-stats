@@ -1,9 +1,5 @@
-const objectToMap = (object) => {
-  const results = [];
-  for (const id in object) {
-    results.push({ ...object[id], id });
-  }
-  return results;
-}
+// { hash: { name } } -> [{ name, id: hash }]
+const objectToMap = (object) =>
+  Object.entries(object || {}).map(([id, value]) => ({ ...value, id }));
 
 export { objectToMap };

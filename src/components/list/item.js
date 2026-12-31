@@ -4,9 +4,9 @@ import { Grid, Typography } from "@mui/material";
 export default class Upload extends React.Component {
   render() {
     return (
-      <Grid container direction="row" justify="center" alignItems="stretch" >
+      <Grid container direction="row" justifyContent="center" alignItems="stretch" >
         <Grid item xs={8}>
-          <Typography noWrap variant="h6" alight="left">
+          <Typography noWrap variant="h6" align="left">
             {this.props.name}
           </Typography>
         </Grid>

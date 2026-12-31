@@ -1,12 +1,33 @@
+const UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+
+const toNumber = (value) => {
+    const number = Number(value);
+    return Number.isFinite(number) ? number : 0;
+};
+
 class Parser {
     constructor(value) {
-        this.value = value;
+        this.value = toNumber(value);
     }
-    
-    convert = () => (!+this.value) ? '0B' : `${parseFloat((this.value / Math.pow(1024, Math.floor(Math.log(this.value) / Math.log(1024)))).toFixed(2))} ${['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'][Math.floor(Math.log(this.value) / Math.log(1024))]}`;
+
+    // Bytes as a readable size, e.g. 1536 -> "1.5 KB"
+    convert = () => {
+        let size = Math.max(this.value, 0);
+        let unit = 0;
+        // Compare the rounded size so 1048575 becomes "1 MB", not "1024 KB"
+        while (Number(size.toFixed(2)) >= 1024 && unit < UNITS.length - 1) {
+            size /= 1024;
+            unit += 1;
+        }
+        return `${Number(size.toFixed(2))} ${UNITS[unit]}`;
+    };
+
+    // Bytes per second as a readable speed, e.g. "1.5 KB/s"
     live = () => `${this.convert()}/s`;
-    round = (r = 2) => isNaN(this.value) ? 0 : parseFloat(this.value).toFixed(r);
-    toMB = () => isNaN(this.value) ? 0 : Math.ceil((this.value / (1024 * 1024)));
+
+    round = (digits = 2) => this.value.toFixed(digits);
+
+    toMB = () => this.value / (1024 * 1024);
 }
 
 const parse = (value) => new Parser(value);

@@ -22,9 +22,9 @@ export default class List extends React.Component {
     render() {
         return (
             <Grid item xs={12}>
-                <Grid container direction="row" justify="center" alignItems="stretch" >
+                <Grid container direction="row" justifyContent="center" alignItems="stretch" >
                     <Grid item xs={8}>
-                        <Typography variant="h6" alight="left">
+                        <Typography variant="h6" align="left">
                             Name
                         </Typography>
                     </Grid>
